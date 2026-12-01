@@ -1,0 +1,65 @@
+LAND REGISTRY MANAGEMENT SYSTEM - variables.txt (Phase One)
+===========================================================
+Naming conventions
+  - Variables: descriptive camelCase names (dbHost, isConnected, spinnerAngle).
+    Booleans start with is/has.
+  - Constants: UPPER_SNAKE_CASE (APP_NAME, MIN_SPLASH_MS).
+  - Controls: 3-letter prefix + PascalCase (lblTitle, txtUsername, btnLogin, tmrAnimation, picSpinner, pnlTopAccent).
+  - Forms: frm + Name (frmSplash, frmLogin). Modules: mod + Name (modDatabase, modSession).
+  - Option Strict On / Option Explicit On are enabled in every file.
+
+GROUP 1 - Application constants (modConstants.vb)
+  Name           Type     Comment
+  APP_NAME       String   Text: application title shown on forms.
+  APP_TAGLINE    String   Text: subtitle under the title.
+  APP_VERSION    String   Text: "1.0.0"-style label, not a number we calculate with.
+  MIN_SPLASH_MS  Integer  Whole milliseconds the splash stays visible (2500).
+
+GROUP 2 - Database / connection variables (modDatabase.vb, frmSplash.vb)
+  dbHost            String   Server address from .env (text).
+  dbPort            String   Port from .env; read as text, only inserted into the connection string.
+  dbName            String   Database name (text).
+  dbUser            String   Application account name (text).
+  dbPass            String   Password from .env (text). Never hard-coded, never committed.
+  connectionString  String   Built from the five values above.
+  isConnected       Boolean  True/False: did the connection test succeed?
+
+GROUP 3 - Splash-screen animation variables (frmSplash.vb)
+  dots          Integer  Counter 0-3 for the "..." animation (whole number).
+  spinnerAngle  Single   Rotation angle in degrees; Single is enough precision for drawing.
+  sw            Stopwatch Measures elapsed time so the splash lasts at least MIN_SPLASH_MS.
+
+GROUP 4 - Login-related variables (modSession.vb, frmLogin.vb)
+  currentUserId    Integer  Logged-in user's id (whole number, matches users.user_id).
+  currentUsername  String   Logged-in username (text).
+  currentFullName  String   Display name (text).
+  currentRole      String   "Admin", "Registrar" or "Clerk" (text).
+  isLoggedIn       Boolean  True after a successful login.
+  loginAttempts    Integer  Failed-attempt counter; whole number.
+  MAX_LOGIN_ATTEMPTS Integer Constant (3): lock-out limit.
+  username / password String Values read from the text boxes (text).
+
+GROUP 5 - Parcel records variables (planned, Phase Two)
+  parcelId        Integer  Primary key, whole number.
+  parcelNumber    String   Registry numbers contain letters/slashes (e.g. "NAIROBI/BLOCK 12/345"), so not numeric.
+  ownerName       String   Text.
+  location        String   Text.
+  landSizeHa      Decimal  Exact decimal for area; avoids floating-point rounding in legal records.
+  landUse         String   Text.
+  registeredOn    Date     Registration date.
+
+GROUP 6 - Ownership transfer variables (planned, Phase Two)
+  transferId      Integer  Primary key.
+  previousOwner   String   Text.
+  newOwner        String   Text.
+  transferDate    Date     Date of transfer.
+
+GROUP 7 - Land dispute variables (planned, Phase Two)
+  disputeId       Integer  Primary key.
+  partyOne, partyTwo String Names of the parties (text).
+  nature          String   Description of the dispute (text).
+  disputeStatus   String   "Pending", "Resolved" or "Rejected".
+  dateFiled       Date     Date dispute was filed.
+
+GROUP 8 - Dashboard variables (planned)
+  totalParcels, totalTransfers, pendingDisputes, resolvedDisputes, rejectedDisputes  Integer  Counts of rows.
